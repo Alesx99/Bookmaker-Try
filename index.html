@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prenotatore Sportivo - Sistema di Prenotazione Eventi</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <h1>⚽ Prenotatore Sportivo</h1>
+            </div>
+            <nav class="nav">
+                <a href="#" class="nav-link active">Eventi Live</a>
+                <a href="#" class="nav-link">Calendario</a>
+                <a href="#" class="nav-link">Le Mie Prenotazioni</a>
+                <a href="#" class="nav-link">Statistiche</a>
+            </nav>
+            <div class="user-info">
+                <span class="balance">Saldo: €<span id="balance">1000.00</span></span>
+                <button class="btn-profile">👤 Profilo</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="container main-content">
+        <aside class="sidebar">
+            <h3>Filtri Sport</h3>
+            <div class="sport-filters">
+                <button class="filter-btn active" data-sport="all">
+                    <span class="icon">🏆</span> Tutti gli Sport
+                    <span class="count" id="count-all">0</span>
+                </button>
+                <button class="filter-btn" data-sport="calcio">
+                    <span class="icon">⚽</span> Calcio
+                    <span class="count" id="count-calcio">0</span>
+                </button>
+                <button class="filter-btn" data-sport="basket">
+                    <span class="icon">🏀</span> Basket
+                    <span class="count" id="count-basket">0</span>
+                </button>
+                <button class="filter-btn" data-sport="tennis">
+                    <span class="icon">🎾</span> Tennis
+                    <span class="count" id="count-tennis">0</span>
+                </button>
+                <button class="filter-btn" data-sport="pallavolo">
+                    <span class="icon">🏐</span> Pallavolo
+                    <span class="count" id="count-pallavolo">0</span>
+                </button>
+                <button class="filter-btn" data-sport="rugby">
+                    <span class="icon">🏉</span> Rugby
+                    <span class="count" id="count-rugby">0</span>
+                </button>
+            </div>
+
+            <div class="quick-stats">
+                <h3>Statistiche Rapide</h3>
+                <div class="stat-item">
+                    <span class="stat-label">Eventi Oggi</span>
+                    <span class="stat-value" id="events-today">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Prenotazioni Attive</span>
+                    <span class="stat-value" id="active-bookings">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Eventi Live</span>
+                    <span class="stat-value live-indicator" id="live-events">0</span>
+                </div>
+            </div>
+        </aside>
+
+        <main class="content">
+            <div class="search-bar">
+                <input type="text" id="search" placeholder="🔍 Cerca eventi, squadre, campionati..." class="search-input">
+                <select id="time-filter" class="time-filter">
+                    <option value="all">Tutti gli Orari</option>
+                    <option value="live">Live Ora</option>
+                    <option value="today">Oggi</option>
+                    <option value="tomorrow">Domani</option>
+                    <option value="week">Questa Settimana</option>
+                </select>
+            </div>
+
+            <div class="live-banner">
+                <span class="live-dot"></span>
+                <span>Eventi in Diretta - Aggiornamento in tempo reale</span>
+            </div>
+
+            <div id="events-container" class="events-container">
+                <!-- Gli eventi verranno generati dinamicamente -->
+            </div>
+        </main>
+
+        <aside class="booking-panel">
+            <h3>🎫 Pannello Prenotazioni</h3>
+            <div id="booking-summary" class="booking-summary">
+                <p class="empty-message">Nessuna prenotazione selezionata</p>
+            </div>
+            <div class="booking-items" id="booking-items">
+                <!-- Le prenotazioni verranno aggiunte qui -->
+            </div>
+            <div class="booking-total">
+                <div class="total-row">
+                    <span>Totale Eventi:</span>
+                    <span id="total-events">0</span>
+                </div>
+                <div class="total-row">
+                    <span>Quota Totale:</span>
+                    <span id="total-odds">0.00</span>
+                </div>
+                <div class="total-row amount">
+                    <span>Importo:</span>
+                    <input type="number" id="bet-amount" placeholder="0.00" min="0" step="10" value="10">
+                </div>
+                <div class="total-row potential">
+                    <span>Vincita Potenziale:</span>
+                    <span id="potential-win">€0.00</span>
+                </div>
+            </div>
+            <button class="btn-book" id="confirm-booking">Conferma Prenotazione</button>
+            <button class="btn-clear" id="clear-booking">Cancella Tutto</button>
+        </aside>
+    </div>
+
+    <div id="notification" class="notification"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
